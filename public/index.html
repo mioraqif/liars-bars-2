@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Liar's Bars (Web)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🃏 Liar's Bars</h1>
+      <div class="badge">Playable prototype</div>
+    </header>
+
+    <section id="lobby" class="card">
+      <h2>Lobby</h2>
+      <div class="grid">
+        <label>Nickname <input id="name" placeholder="Your name"></label>
+        <label>Room Code <input id="room" placeholder="ABCD"></label>
+      </div>
+      <div class="actions">
+        <button id="createBtn" class="primary">Create Room</button>
+        <button id="joinBtn" class="secondary">Join Room</button>
+      </div>
+      <p class="hint">Share the room code with friends. Max 4 players. Open the site on multiple devices and join the same code.</p>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="topbar">
+        <div>Room: <span id="roomCode"></span></div>
+        <div>Table: <span id="tableRank" class="pill"></span></div>
+        <div>Turn: <span id="turnName"></span></div>
+        <div>Pile: <span id="pileCount"></span></div>
+      </div>
+
+      <div id="players" class="players"></div>
+
+      <div id="playArea" class="play-area card">
+        <h3>Your Hand</h3>
+        <div id="hand" class="hand"></div>
+
+        <div class="play-controls">
+          <label>Declare Count (1-3)
+            <input id="declaredCount" type="number" min="1" max="3" value="1">
+          </label>
+          <div class="actions">
+            <button id="playBtn" class="primary big">Play Selected</button>
+            <button id="liarBtn" class="accent big">Call LIAR</button>
+            <button id="drawBtn" class="ghost">Draw to 5</button>
+          </div>
+        </div>
+        <div class="note">Play 1–3 cards face-down and <b>declare them as the table card</b> (A/K/Q). Jokers act as wilds for the table card.</div>
+      </div>
+
+      <div class="actions centered">
+        <button id="startBtn" class="success">Start / New Round</button>
+      </div>
+
+      <div id="log" class="log card"></div>
+    </section>
+
+    <footer>
+      <span>Rules inspired by Liar’s Deck community docs.</span>
+      <a target="_blank" href="https://www.thegamer.com/liars-bar-how-to-play-liars-deck/">Ref 1</a> ·
+      <a target="_blank" href="https://www.debigare.com/how-to-play-liars-deck-from-liars-bar-full-rules-and-variants/">Ref 2</a> ·
+      <a target="_blank" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3377103757">Ref 3</a>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
